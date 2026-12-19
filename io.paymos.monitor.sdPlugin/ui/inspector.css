@@ -1,0 +1,191 @@
+:root {
+  --sd-bg: #2d2d2d;
+  --sd-panel: #232730;
+  --sd-navy: #17212f;
+  --sd-border: #3d4452;
+  --sd-text: #d8dee9;
+  --sd-muted: #9aa4b2;
+  --sd-accent: #f67617;
+  --sd-accent-hover: #e26408;
+  --sd-ok: #3fb950;
+  --sd-warn: #f0b429;
+  --sd-err: #f85149;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--sd-bg);
+  color: var(--sd-text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.sdpi-wrapper {
+  padding: 10px 14px 16px;
+}
+
+.paymos-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 10px;
+  margin-bottom: 10px;
+  background-color: var(--sd-navy);
+  border: 1px solid var(--sd-border);
+  border-radius: 6px;
+}
+
+.paymos-brand {
+  font-weight: 600;
+  color: #ffffff;
+  font-size: 12px;
+}
+
+.paymos-host {
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 11px;
+  color: var(--sd-accent);
+}
+
+.sdpi-section {
+  background-color: var(--sd-panel);
+  border: 1px solid var(--sd-border);
+  border-radius: 6px;
+  padding: 10px;
+  margin-bottom: 10px;
+}
+
+.sdpi-section-title {
+  margin: 0 0 8px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--sd-muted);
+}
+
+.sdpi-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 8px;
+}
+
+.sdpi-item:last-child {
+  margin-bottom: 0;
+}
+
+.sdpi-label {
+  font-size: 11px;
+  color: var(--sd-text);
+}
+
+.sdpi-input,
+.sdpi-select {
+  width: 100%;
+  padding: 6px 8px;
+  border-radius: 4px;
+  border: 1px solid var(--sd-border);
+  background-color: #1b1f27;
+  color: #ffffff;
+  font-size: 12px;
+  font-family: inherit;
+}
+
+.sdpi-input:focus,
+.sdpi-select:focus {
+  outline: none;
+  border-color: var(--sd-accent);
+}
+
+.sdpi-hint {
+  margin: 2px 0 0;
+  font-size: 11px;
+  color: var(--sd-muted);
+}
+
+.sdpi-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.sdpi-button {
+  flex: 1;
+  padding: 6px 10px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background-color: var(--sd-accent);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sdpi-button:hover:not(:disabled) {
+  background-color: var(--sd-accent-hover);
+}
+
+.sdpi-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.sdpi-button-secondary {
+  background-color: #323846;
+  border-color: var(--sd-border);
+  color: var(--sd-text);
+}
+
+.sdpi-button-secondary:hover:not(:disabled) {
+  background-color: #3c4354;
+}
+
+.sdpi-status {
+  margin-top: 8px;
+  padding: 6px 8px;
+  border-radius: 4px;
+  border: 1px solid var(--sd-border);
+  background-color: #1b1f27;
+  font-size: 11px;
+  min-height: 26px;
+}
+
+.sdpi-status[data-level="ok"] {
+  border-color: var(--sd-ok);
+  color: var(--sd-ok);
+}
+
+.sdpi-status[data-level="warn"] {
+  border-color: var(--sd-warn);
+  color: var(--sd-warn);
+}
+
+.sdpi-status[data-level="err"] {
+  border-color: var(--sd-err);
+  color: var(--sd-err);
+}
+
+.sdpi-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.sdpi-link-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--sd-accent);
+  font-size: 11px;
+  cursor: pointer;
+  text-decoration: underline;
+}

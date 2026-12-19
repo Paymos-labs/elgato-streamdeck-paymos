@@ -1,0 +1,9 @@
+node_modules/
+coverage/
+logs/
+.DS_Store
+Thumbs.db
+*.log
+*.streamDeckPlugin
+io.paymos.monitor.sdPlugin/logs/
+io.paymos.monitor.sdPlugin/bin/*.map

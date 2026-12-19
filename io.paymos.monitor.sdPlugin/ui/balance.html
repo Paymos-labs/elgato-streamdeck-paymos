@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; connect-src ws://127.0.0.1:* ws://localhost:*;"
+    />
+    <title>Paymos Merchant Balance Ticker</title>
+    <link rel="stylesheet" href="./inspector.css" />
+    <script src="./inspector.js" defer></script>
+  </head>
+  <body data-action="balance">
+    <main class="sdpi-wrapper">
+      <header class="paymos-header">
+        <span class="paymos-brand">Paymos Balance Ticker</span>
+        <span class="paymos-host">https://api.paymos.io</span>
+      </header>
+
+      <section class="sdpi-section">
+        <h2 class="sdpi-section-title">Payout Key Credentials (rk_* Required)</h2>
+        <div class="sdpi-item">
+          <label class="sdpi-label" for="payout-api-key">Payout API Key (rk_live_* or rk_test_*)</label>
+          <input
+            id="payout-api-key"
+            class="sdpi-input"
+            type="text"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="rk_test_..."
+          />
+          <p class="sdpi-hint">GET /v1/balances requires a Payout key (rk_*). Payment keys (pk_*) are rejected.</p>
+        </div>
+        <div class="sdpi-item">
+          <label class="sdpi-label" for="payout-api-secret">Payout Signing Secret (sk_live_* or sk_test_*)</label>
+          <input
+            id="payout-api-secret"
+            class="sdpi-input"
+            type="password"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="sk_test_..."
+          />
+        </div>
+        <div class="sdpi-actions">
+          <button id="save-global-btn" class="sdpi-button" type="button" disabled>Save Global Credentials</button>
+        </div>
+      </section>
+
+      <section class="sdpi-section">
+        <h2 class="sdpi-section-title">Balance Ticker Settings</h2>
+        <div class="sdpi-item">
+          <label class="sdpi-label" for="balance-asset">Settlement Asset</label>
+          <select id="balance-asset" class="sdpi-select">
+            <option value="USDT">USDT — Tether USD (stablecoin)</option>
+            <option value="USDC">USDC — USD Coin (stablecoin)</option>
+            <option value="USD1">USD1 — World Liberty USD1 (stablecoin)</option>
+            <option value="DAI">DAI — Dai (stablecoin)</option>
+            <option value="XAUT">XAUT — Tether Gold (gold-backed asset)</option>
+          </select>
+        </div>
+        <div class="sdpi-item">
+          <label class="sdpi-label" for="poll-interval">Poll Interval (seconds, min 30)</label>
+          <input id="poll-interval" class="sdpi-input" type="number" min="30" max="3600" value="60" />
+        </div>
+        <div class="sdpi-actions">
+          <button id="save-action-btn" class="sdpi-button sdpi-button-secondary" type="button" disabled>Save Action Settings</button>
+        </div>
+      </section>
+
+      <div id="status-message" class="sdpi-status" role="status" aria-live="polite">
+        Displays unified double-entry available balance per asset from GET /v1/balances.
+      </div>
+
+      <footer class="sdpi-links">
+        <button class="sdpi-link-btn" type="button" data-open-url="https://paymos.io/docs/overview">Paymos Docs</button>
+        <button class="sdpi-link-btn" type="button" data-open-url="https://paymos.io/docs/testing">Sandbox Testing</button>
+      </footer>
+    </main>
+  </body>
+</html>

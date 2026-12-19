@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; connect-src ws://127.0.0.1:* ws://localhost:*;"
+    />
+    <title>Paymos Quick Sandbox Invoice</title>
+    <link rel="stylesheet" href="./inspector.css" />
+    <script src="./inspector.js" defer></script>
+  </head>
+  <body data-action="sandbox-invoice">
+    <main class="sdpi-wrapper">
+      <header class="paymos-header">
+        <span class="paymos-brand">Quick Sandbox Invoice</span>
+        <span class="paymos-host">pk_test_* ONLY</span>
+      </header>
+
+      <section class="sdpi-section">
+        <h2 class="sdpi-section-title">Sandbox Payment Credentials</h2>
+        <div class="sdpi-item">
+          <label class="sdpi-label" for="payment-api-key">Sandbox Payment Key (pk_test_* only)</label>
+          <input
+            id="payment-api-key"
+            class="sdpi-input"
+            type="text"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="pk_test_..."
+          />
+          <p class="sdpi-hint">Live keys (pk_live_*) are refused fail-closed on this action.</p>
+        </div>
+        <div class="sdpi-item">
+          <label class="sdpi-label" for="payment-api-secret">Sandbox Signing Secret (sk_test_* only)</label>
+          <input
+            id="payment-api-secret"
+            class="sdpi-input"
+            type="password"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="sk_test_..."
+          />
+        </div>
+        <div class="sdpi-item">
+          <label class="sdpi-label" for="default-project-id">Default Project ID (prj_*)</label>
+          <input
+            id="default-project-id"
+            class="sdpi-input"
+            type="text"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="prj_..."
+          />
+        </div>
+        <div class="sdpi-actions">
+          <button id="save-global-btn" class="sdpi-button" type="button" disabled>Save Global Credentials</button>
+        </div>
+      </section>
+
+      <section class="sdpi-section">
+        <h2 class="sdpi-section-title">Sandbox Invoice Template</h2>
+        <div class="sdpi-item">
+          <label class="sdpi-label" for="invoice-project-id">Project ID Override (optional)</label>
+          <input
+            id="invoice-project-id"
+            class="sdpi-input"
+            type="text"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="Uses Default Project ID if blank"
+          />
+        </div>
+        <div class="sdpi-item">
+          <label class="sdpi-label" for="invoice-amount">Amount</label>
+          <input
+            id="invoice-amount"
+            class="sdpi-input"
+            type="text"
+            autocomplete="off"
+            spellcheck="false"
+            value="25.00"
+          />
+        </div>
+        <div class="sdpi-item">
+          <label class="sdpi-label" for="invoice-currency">Currency (45 Fiat + 4 Stablecoins + XAUT)</label>
+          <select id="invoice-currency" class="sdpi-select">
+            <optgroup label="Fiat Currencies (45 ISO 4217)">
+              <option value="USD">USD (2 decimals)</option>
+              <option value="EUR">EUR (2 decimals)</option>
+              <option value="GBP">GBP (2 decimals)</option>
+              <option value="CHF">CHF (2 decimals)</option>
+              <option value="CAD">CAD (2 decimals)</option>
+              <option value="AUD">AUD (2 decimals)</option>
+              <option value="NZD">NZD (2 decimals)</option>
+              <option value="JPY">JPY (0 decimals)</option>
+              <option value="PLN">PLN (2 decimals)</option>
+              <option value="CZK">CZK (2 decimals)</option>
+              <option value="DKK">DKK (2 decimals)</option>
+              <option value="SEK">SEK (2 decimals)</option>
+              <option value="NOK">NOK (2 decimals)</option>
+              <option value="HUF">HUF (2 decimals)</option>
+              <option value="RUB">RUB (2 decimals)</option>
+              <option value="UAH">UAH (2 decimals)</option>
+              <option value="GEL">GEL (2 decimals)</option>
+              <option value="CNY">CNY (2 decimals)</option>
+              <option value="HKD">HKD (2 decimals)</option>
+              <option value="KRW">KRW (0 decimals)</option>
+              <option value="INR">INR (2 decimals)</option>
+              <option value="IDR">IDR (2 decimals)</option>
+              <option value="MYR">MYR (2 decimals)</option>
+              <option value="PHP">PHP (2 decimals)</option>
+              <option value="THB">THB (2 decimals)</option>
+              <option value="VND">VND (0 decimals)</option>
+              <option value="PKR">PKR (2 decimals)</option>
+              <option value="SGD">SGD (2 decimals)</option>
+              <option value="BRL">BRL (2 decimals)</option>
+              <option value="MXN">MXN (2 decimals)</option>
+              <option value="ARS">ARS (2 decimals)</option>
+              <option value="CLP">CLP (0 decimals)</option>
+              <option value="TRY">TRY (2 decimals)</option>
+              <option value="AED">AED (2 decimals)</option>
+              <option value="ILS">ILS (2 decimals)</option>
+              <option value="NGN">NGN (2 decimals)</option>
+              <option value="ZAR">ZAR (2 decimals)</option>
+              <option value="BDT">BDT (2 decimals)</option>
+              <option value="BHD">BHD (3 decimals)</option>
+              <option value="BMD">BMD (2 decimals)</option>
+              <option value="KWD">KWD (3 decimals)</option>
+              <option value="LKR">LKR (2 decimals)</option>
+              <option value="MMK">MMK (2 decimals)</option>
+              <option value="SAR">SAR (2 decimals)</option>
+              <option value="TWD">TWD (2 decimals)</option>
+            </optgroup>
+            <optgroup label="Stablecoins (4)">
+              <option value="USDT">USDT — Tether USD (2 decimals)</option>
+              <option value="USDC">USDC — USD Coin (2 decimals)</option>
+              <option value="USD1">USD1 — World Liberty USD1 (2 decimals)</option>
+              <option value="DAI">DAI — Dai (2 decimals)</option>
+            </optgroup>
+            <optgroup label="Gold-Backed Asset (1)">
+              <option value="XAUT">XAUT — Tether Gold (6 decimals)</option>
+            </optgroup>
+          </select>
+        </div>
+        <div class="sdpi-item">
+          <label class="sdpi-label" for="invoice-network">Fixed Deposit Network (crypto invoices only)</label>
+          <select id="invoice-network" class="sdpi-select" disabled>
+            <option value="">Hosted Checkout (payer chooses network)</option>
+          </select>
+        </div>
+        <div class="sdpi-item">
+          <label class="sdpi-label" for="invoice-order-prefix">External Order ID Prefix</label>
+          <input
+            id="invoice-order-prefix"
+            class="sdpi-input"
+            type="text"
+            autocomplete="off"
+            spellcheck="false"
+            value="sd-sandbox"
+          />
+        </div>
+        <div class="sdpi-item">
+          <label class="sdpi-label" for="invoice-title">Optional Line Item Title</label>
+          <input
+            id="invoice-title"
+            class="sdpi-input"
+            type="text"
+            autocomplete="off"
+            placeholder="Sandbox Checkout Test"
+          />
+        </div>
+        <div class="sdpi-actions">
+          <button id="save-action-btn" class="sdpi-button sdpi-button-secondary" type="button" disabled>Save Action Settings</button>
+        </div>
+      </section>
+
+      <div id="status-message" class="sdpi-status" role="status" aria-live="polite">
+        Pressing the key creates a Sandbox invoice and opens the validated Hosted Checkout URL.
+      </div>
+
+      <footer class="sdpi-links">
+        <button class="sdpi-link-btn" type="button" data-open-url="https://paymos.io/docs/testing">Sandbox Testing</button>
+        <button class="sdpi-link-btn" type="button" data-open-url="https://paymos.io/docs/webhooks/verify">Verify Webhooks</button>
+      </footer>
+    </main>
+  </body>
+</html>

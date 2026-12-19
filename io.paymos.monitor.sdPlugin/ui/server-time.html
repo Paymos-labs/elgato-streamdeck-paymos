@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; connect-src ws://127.0.0.1:* ws://localhost:*;"
+    />
+    <title>Paymos API Health &amp; Clock Skew</title>
+    <link rel="stylesheet" href="./inspector.css" />
+    <script src="./inspector.js" defer></script>
+  </head>
+  <body data-action="server-time">
+    <main class="sdpi-wrapper">
+      <header class="paymos-header">
+        <span class="paymos-brand">Paymos API Health</span>
+        <span class="paymos-host">https://api.paymos.io</span>
+      </header>
+
+      <section class="sdpi-section">
+        <h2 class="sdpi-section-title">Monitor Settings (No API Key Required)</h2>
+        <div class="sdpi-item">
+          <label class="sdpi-label" for="poll-interval">Poll Interval (seconds, min 30)</label>
+          <input id="poll-interval" class="sdpi-input" type="number" min="30" max="3600" value="60" />
+        </div>
+        <div class="sdpi-item">
+          <label class="sdpi-label" for="skew-warning">Clock Skew Warning Threshold (seconds)</label>
+          <input id="skew-warning" class="sdpi-input" type="number" min="5" max="300" value="30" />
+          <p class="sdpi-hint">Probes anonymous GET /v1/time on https://api.paymos.io without credentials.</p>
+        </div>
+        <div class="sdpi-actions">
+          <button id="save-action-btn" class="sdpi-button" type="button" disabled>Save Action Settings</button>
+        </div>
+      </section>
+
+      <div id="status-message" class="sdpi-status" role="status" aria-live="polite">
+        Probes anonymous GET /v1/time on https://api.paymos.io. Press the key to refresh immediately.
+      </div>
+
+      <footer class="sdpi-links">
+        <button class="sdpi-link-btn" type="button" data-open-url="https://paymos.io/docs/overview">Paymos Docs</button>
+        <button class="sdpi-link-btn" type="button" data-open-url="https://paymos.io/docs/testing">Sandbox Testing</button>
+      </footer>
+    </main>
+  </body>
+</html>

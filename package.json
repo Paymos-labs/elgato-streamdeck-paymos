@@ -1,0 +1,40 @@
+{
+  "name": "elgato-streamdeck-paymos",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Elgato Stream Deck plugin for Paymos merchants: API health and clock skew monitor, balance ticker, and quick Sandbox invoice launcher.",
+  "author": {
+    "name": "Paymos Labs",
+    "email": "alex@paymos.io",
+    "url": "https://paymos.io"
+  },
+  "license": "MIT",
+  "homepage": "https://paymos.io/docs/overview",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Paymos-labs/elgato-streamdeck-paymos.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Paymos-labs/elgato-streamdeck-paymos/issues"
+  },
+  "engines": {
+    "node": ">=20.5.1"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "node scripts/build.mjs",
+    "verify:bundle": "node scripts/verify-bundle.mjs",
+    "test": "vitest run",
+    "check": "npm run typecheck && npm run build && npm run verify:bundle && npm test"
+  },
+  "dependencies": {
+    "@elgato/streamdeck": "^2.1.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "esbuild": "^0.25.2",
+    "typescript": "^5.8.3",
+    "vitest": "^3.1.2"
+  }
+}
