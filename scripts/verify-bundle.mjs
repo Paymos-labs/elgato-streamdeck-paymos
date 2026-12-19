@@ -77,10 +77,10 @@ if (!existsSync(manifestPath)) {
   fail("Missing io.paymos.monitor.sdPlugin/manifest.json");
 } else {
   const manifest = JSON.parse(readFileSync(manifestPath, "utf8"));
-  if (manifest.SDKVersion !== 2) fail(`Expected SDKVersion 2, got ${manifest.SDKVersion}`);
-  if (manifest.Nodejs?.Version !== "20") fail(`Expected Nodejs.Version "20", got ${manifest.Nodejs?.Version}`);
-  if (manifest.Software?.MinimumVersion !== "6.5") {
-    fail(`Expected Software.MinimumVersion "6.5", got ${manifest.Software?.MinimumVersion}`);
+  if (manifest.SDKVersion !== 3) fail(`Expected SDKVersion 3, got ${manifest.SDKVersion}`);
+  if (manifest.Nodejs?.Version !== "24") fail(`Expected Nodejs.Version "24", got ${manifest.Nodejs?.Version}`);
+  if (manifest.Software?.MinimumVersion !== "7.1") {
+    fail(`Expected Software.MinimumVersion "7.1", got ${manifest.Software?.MinimumVersion}`);
   }
   if (manifest.UUID !== "io.paymos.monitor") fail(`Unexpected UUID: ${manifest.UUID}`);
   if (manifest.Author !== "Paymos Labs") fail(`Unexpected Author: ${manifest.Author}`);

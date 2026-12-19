@@ -67,14 +67,14 @@ describe("Elgato Stream Deck manifest, icons, Property Inspector UI, and bundle 
   it("validates Elgato Stream Deck SDK v2 manifest fields and anonymous /v1/time copy (H-1)", () => {
     expect(manifest.Name).toBe("Paymos Merchant Monitor");
     expect(manifest.UUID).toBe("io.paymos.monitor");
-    expect(manifest.Version).toBe("1.0.0.0");
+    expect(manifest.Version).toBe("1.0.1.0");
     expect(manifest.Author).toBe("Paymos Labs");
     expect(manifest.Category).toBe("Paymos");
     expect(manifest.URL).toBe("https://paymos.io/docs/overview");
     expect(manifest.CodePath).toBe("bin/plugin.js");
-    expect(manifest.SDKVersion).toBe(2);
-    expect(manifest.Nodejs.Version).toBe("20");
-    expect(manifest.Software.MinimumVersion).toBe("6.5");
+    expect(manifest.SDKVersion).toBe(3);
+    expect(manifest.Nodejs.Version).toBe("24");
+    expect(manifest.Software.MinimumVersion).toBe("7.1");
 
     const mac = manifest.OS.find((o) => o.Platform === "mac");
     const win = manifest.OS.find((o) => o.Platform === "windows");

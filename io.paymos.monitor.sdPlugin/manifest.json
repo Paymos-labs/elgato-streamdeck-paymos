@@ -2,7 +2,7 @@
   "$schema": "https://schemas.elgato.com/streamdeck/plugins/manifest.json",
   "Name": "Paymos Merchant Monitor",
   "UUID": "io.paymos.monitor",
-  "Version": "1.0.0.0",
+  "Version": "1.0.1.0",
   "Author": "Paymos Labs",
   "Description": "Monitor Paymos Merchant API health and clock skew, track unified double-entry asset balances, and launch Sandbox test invoices from Stream Deck.",
   "URL": "https://paymos.io/docs/overview",
@@ -10,12 +10,12 @@
   "CategoryIcon": "imgs/plugin/category-icon",
   "Icon": "imgs/plugin/plugin-icon",
   "CodePath": "bin/plugin.js",
-  "SDKVersion": 2,
+  "SDKVersion": 3,
   "Nodejs": {
-    "Version": "20"
+    "Version": "24"
   },
   "Software": {
-    "MinimumVersion": "6.5"
+    "MinimumVersion": "7.1"
   },
   "OS": [
     {
@@ -34,7 +34,9 @@
       "Tooltip": "Probe anonymous GET /v1/time reachability and local clock skew on https://api.paymos.io (no API key required).",
       "Icon": "imgs/actions/server-time/icon",
       "PropertyInspectorPath": "ui/server-time.html",
-      "Controllers": ["Keypad"],
+      "Controllers": [
+        "Keypad"
+      ],
       "UserTitleEnabled": false,
       "SupportedInMultiActions": false,
       "States": [
@@ -53,7 +55,9 @@
       "Tooltip": "Display unified double-entry available balance for USDT, USDC, USD1, DAI, or gold-backed XAUT (rk_* key).",
       "Icon": "imgs/actions/balance/icon",
       "PropertyInspectorPath": "ui/balance.html",
-      "Controllers": ["Keypad"],
+      "Controllers": [
+        "Keypad"
+      ],
       "UserTitleEnabled": false,
       "SupportedInMultiActions": false,
       "States": [
@@ -72,7 +76,9 @@
       "Tooltip": "Create a Paymos Sandbox test invoice (pk_test_* only) and open Hosted Checkout in your browser.",
       "Icon": "imgs/actions/sandbox-invoice/icon",
       "PropertyInspectorPath": "ui/sandbox-invoice.html",
-      "Controllers": ["Keypad"],
+      "Controllers": [
+        "Keypad"
+      ],
       "UserTitleEnabled": false,
       "SupportedInMultiActions": true,
       "States": [

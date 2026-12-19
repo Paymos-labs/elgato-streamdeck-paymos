@@ -1,6 +1,6 @@
 # Paymos Merchant Monitor — Elgato Stream Deck Plugin
 
-Official Elgato Stream Deck SDK v2 plugin (`io.paymos.monitor.sdPlugin`, v1.0.0) for [Paymos](https://paymos.io) merchants and developers. Monitor API reachability and clock skew, track unified double-entry asset balances, and trigger Sandbox test invoices directly from Stream Deck hardware keys.
+Official Elgato Stream Deck SDK v3 plugin (`io.paymos.monitor.sdPlugin`, v1.0.1) for [Paymos](https://paymos.io) merchants and developers. Monitor API reachability and clock skew, track unified double-entry asset balances, and trigger Sandbox test invoices directly from Stream Deck hardware keys.
 
 ## Actions Included
 
@@ -29,7 +29,7 @@ Official Elgato Stream Deck SDK v2 plugin (`io.paymos.monitor.sdPlugin`, v1.0.0)
 
 ## Requirements
 
-- **Elgato Stream Deck Software:** `6.5` or higher (SDK v2, Node.js `20` runtime)
+- **Elgato Stream Deck Software:** `7.1` or higher (SDK v3, Node.js `24` runtime)
 - **Operating Systems:** macOS `12` or later, Windows `10` or later
 - **Paymos API Credentials:** Single API host `https://api.paymos.io` (Production and Sandbox are selected strictly by key prefix `pk_live_*` / `rk_live_*` vs `pk_test_*` / `rk_test_*`).
 

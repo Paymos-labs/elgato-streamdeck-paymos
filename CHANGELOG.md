@@ -2,6 +2,11 @@
 
 All notable changes to **Paymos Merchant Monitor** (`io.paymos.monitor.sdPlugin`) are documented in this file.
 
+## [1.0.1] - 2026-12-19
+
+### Changed
+- Updated Stream Deck manifest runtime targets to `SDKVersion: 3`, `Nodejs.Version: "24"`, and `Software.MinimumVersion: "7.1"` to satisfy current Elgato Marketplace submission requirements.
+
 ## [1.0.0] - 2026-12-19
 
 ### Added

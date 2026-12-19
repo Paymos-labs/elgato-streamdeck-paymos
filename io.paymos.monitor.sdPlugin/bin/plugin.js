@@ -17982,7 +17982,7 @@ var streamDeck = {
 var plugin_default = streamDeck;
 
 // src/paymos/catalog.ts
-var PLUGIN_VERSION = "1.0.0";
+var PLUGIN_VERSION = "1.0.1";
 var PAYMOS_USER_AGENT = `paymos-elgato-streamdeck/${PLUGIN_VERSION}`;
 var PAYMOS_API_ORIGIN = "https://api.paymos.io";
 var ALLOWED_API_ORIGINS = [PAYMOS_API_ORIGIN];

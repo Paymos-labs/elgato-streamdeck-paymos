@@ -1,6 +1,6 @@
 {
   "name": "elgato-streamdeck-paymos",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "type": "module",
   "description": "Elgato Stream Deck plugin for Paymos merchants: API health and clock skew monitor, balance ticker, and quick Sandbox invoice launcher.",

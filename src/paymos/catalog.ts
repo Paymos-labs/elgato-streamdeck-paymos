@@ -3,7 +3,7 @@
  * invoice statuses, webhook event types, and official documentation links.
  */
 
-export const PLUGIN_VERSION = "1.0.0" as const;
+export const PLUGIN_VERSION = "1.0.1" as const;
 export const PAYMOS_USER_AGENT = `paymos-elgato-streamdeck/${PLUGIN_VERSION}` as const;
 
 /** Single shared Paymos Merchant API v1 origin for both Production and Sandbox keys. */
